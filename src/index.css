@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-inter: "Inter", sans-serif;
+  --font-outfit: "Outfit", sans-serif;
+
+  --color-bg-light: #fffafb;
+  --color-bg-white: #ffffff;
+  
+  --color-text-dark: #111827;
+  --color-text-gray: #4b5563;
+  --color-text-light: #6b7280;
+  
+  --color-primary-pink: #f43f5e;
+  --color-primary-dark: #0f172a;
+  --color-accent-pink: #fee2e2;
+  --color-accent-green: #dcfce7;
+  --color-accent-blue: #e0e7ff;
+  --color-accent-mint: #ccfbf1;
+  --color-footer-bg: #064e3b;
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-inter);
+    background-color: var(--color-bg-light);
+    color: var(--color-text-dark);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-outfit);
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply py-20 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto;
+  }
+
+  .btn-primary {
+    @apply bg-primary-dark text-white px-6 py-3 rounded-full font-medium transition-transform hover:scale-105;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-primary-dark border border-gray-200 px-6 py-3 rounded-full font-medium shadow-sm transition-transform hover:scale-105 flex items-center gap-2;
+  }
+
+  .btn-accent {
+    @apply bg-primary-pink text-white px-8 py-3 rounded-full font-medium transition-transform hover:scale-105 shadow-lg shadow-pink-200;
+  }
+
+  .glass-header {
+    @apply bg-white/80 backdrop-blur-md border-b border-gray-100;
+  }
+}
